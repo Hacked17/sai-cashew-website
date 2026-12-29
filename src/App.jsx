@@ -119,6 +119,7 @@ const copy = {
     ownerEyebrow: 'OWNER DETAILS', ownerName: 'Gopinath Gurav',
     ownerRole: 'Owner, Shri Sai Cashew Products',
     ownerCopy: 'For orders and product enquiries, contact the owner directly.',
+    ownerPhotoAlt: 'Portrait of Gopinath Gurav, owner of Shri Sai Cashew Products.',
     ownerBannerAlt: 'Owner Gopinath Gurav featured on the Shri Sai Cashew Products delivery banner.',
     productBannerAlt: 'Shri Sai Cashew Products banner showing the packaged cashew range.',
     chatOrder: 'Chat with us to order', phoneLabel: 'PHONE', phoneValue: '+91 93237 13583',
@@ -207,6 +208,7 @@ const copy = {
     ownerEyebrow: 'मालिक का परिचय', ownerName: 'गोपीनाथ गुरव',
     ownerRole: 'श्री साई काजू प्रोडक्ट्स के मालिक',
     ownerCopy: 'ऑर्डर और उत्पादों की जानकारी के लिए सीधे मालिक से संपर्क करें।',
+    ownerPhotoAlt: 'श्री साई काजू प्रोडक्ट्स के मालिक गोपीनाथ गुरव का चित्र।',
     ownerBannerAlt: 'डिलीवरी बैनर पर श्री साई काजू प्रोडक्ट्स के मालिक गोपीनाथ गुरव।',
     productBannerAlt: 'श्री साई काजू प्रोडक्ट्स के पैक किए गए काजू की किस्मों वाला बैनर।',
     chatOrder: 'ऑर्डर के लिए चैट करें', phoneLabel: 'फ़ोन', phoneValue: '+91 93237 13583',
@@ -295,6 +297,7 @@ const copy = {
     ownerEyebrow: 'मालकाची माहिती', ownerName: 'गोपीनाथ गुरव',
     ownerRole: 'श्री साई काजू प्रॉडक्ट्सचे मालक',
     ownerCopy: 'ऑर्डर आणि उत्पादनांच्या माहितीसाठी मालकाशी थेट संपर्क साधा.',
+    ownerPhotoAlt: 'श्री साई काजू प्रॉडक्ट्सचे मालक गोपीनाथ गुरव यांचे छायाचित्र.',
     ownerBannerAlt: 'श्री साई काजू प्रॉडक्ट्सच्या डिलिव्हरी बॅनरवर मालक गोपीनाथ गुरव.',
     productBannerAlt: 'पॅकबंद काजूंच्या प्रकारांची माहिती देणारा श्री साई काजू प्रॉडक्ट्सचा बॅनर.',
     chatOrder: 'ऑर्डरसाठी चॅट करा', phoneLabel: 'फोन', phoneValue: '+91 93237 13583',
@@ -612,10 +615,15 @@ function App() {
 
         <section className="contact-section section-wrap" id="contact">
           <div className="owner-details">
-            <p className="eyebrow gold-text">{t('ownerEyebrow')}</p>
-            <h2>{t('ownerName')}</h2>
-            <p className="owner-role">{t('ownerRole')}</p>
-            <p className="contact-lead">{t('ownerCopy')}</p>
+            <div className="owner-profile">
+              <img className="owner-portrait" src="/images/owner/gopinath-gurav.jpeg" alt={t('ownerPhotoAlt')} loading="lazy" />
+              <div className="owner-profile-copy">
+                <p className="eyebrow gold-text">{t('ownerEyebrow')}</p>
+                <h2>{t('ownerName')}</h2>
+                <p className="owner-role">{t('ownerRole')}</p>
+                <p className="contact-lead">{t('ownerCopy')}</p>
+              </div>
+            </div>
             <div className="owner-banner-grid">
               <a href="/images/banners/owner-delivery-banner.jpeg" target="_blank" rel="noreferrer" aria-label={t('ownerBannerAlt')}><img src="/images/banners/owner-delivery-banner.jpeg" alt="" loading="lazy" /></a>
               <a href="/images/banners/product-range-banner.jpeg" target="_blank" rel="noreferrer" aria-label={t('productBannerAlt')}><img src="/images/banners/product-range-banner.jpeg" alt="" loading="lazy" /></a>

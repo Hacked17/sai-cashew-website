@@ -29,6 +29,7 @@ Set `VITE_TURNSTILE_SITE_KEY` as a Cloudflare Pages build variable (the public s
 The replaceable images are in `public\images`. The homepage banner and product galleries use these files:
 - `logo.png` — transparent brand logo used in the header and footer.
 - `cashew-brand-banner.jpeg` — full-width home-page banner; its cream, green and gold colors guide the bright theme.
+- `owner\gopinath-gurav.jpeg` — owner portrait shown prominently in the contact section.
 - `banners\owner-delivery-banner.jpeg` and `banners\product-range-banner.jpeg` — supplied owner/delivery and packaged-product banners displayed with the owner details.
 - `products\assortment\assortment-tray.png` — customer-provided six-variety photo beside the product collection heading.
 - `products\whole-cashews`, `products\premium-cashews`, `products\roasted-salted-cashews`, `products\masala-cashews`, `products\garam-masala-cashews`, `products\peri-peri-cashews`, `products\pudina-mirchi-cashews`, `products\kaju-modak`, `products\cashew-splits`, `products\cashew-pieces` — each folder contains that product's slideshow images. Replace images using the same filenames.
