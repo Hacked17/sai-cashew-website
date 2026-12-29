@@ -6,56 +6,57 @@ import { Menu, X, MessageCircle, ArrowUpRight, Leaf, ShieldCheck, PackageCheck, 
 const WHATSAPP_NUMBER = '919323713583';
 const BUSINESS_LOCATION_URL = 'https://maps.app.goo.gl/SN6ELjpBGxPfFsAz5';
 const BUSINESS_LOCATION_MAP_EMBED_URL = 'https://maps.google.com/maps?q=17.4954629%2C73.3885526&z=15&output=embed';
+const imageUrl = path => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 const products = [
   {
     id: 'whole-w320', name: 'Whole Cashews W320', category: 'Classic', description: 'A versatile everyday favourite with a naturally rich, creamy bite.',
-    images: ['/images/products/whole-cashews/whole-cashews-01.jpg', '/images/products/whole-cashews/whole-cashews-02.jpg'],
+    images: [imageUrl('/images/products/whole-cashews/whole-cashews-01.jpg'), imageUrl('/images/products/whole-cashews/whole-cashews-02.jpg')],
     tag: 'Bestseller'
   },
   {
     id: 'premium-w240', name: 'Premium Cashews W240', category: 'Premium', description: 'Larger kernels selected for a satisfying crunch and premium finish.',
-    images: ['/images/products/premium-cashews/premium-cashews-01.jpg', '/images/products/premium-cashews/premium-cashews-02.jpg'],
+    images: [imageUrl('/images/products/premium-cashews/premium-cashews-01.jpg'), imageUrl('/images/products/premium-cashews/premium-cashews-02.jpg')],
     tag: 'Premium pick'
   },
   {
     id: 'roasted-salted', name: 'Roasted & Salted', category: 'Flavoured', description: 'Gently roasted and lightly salted for a savoury, crunchy snack.',
-    images: ['/images/products/roasted-salted-cashews/roasted-salted-cashews-01.jpg', '/images/products/roasted-salted-cashews/roasted-salted-cashews-02.jpg'],
+    images: [imageUrl('/images/products/roasted-salted-cashews/roasted-salted-cashews-01.jpg'), imageUrl('/images/products/roasted-salted-cashews/roasted-salted-cashews-02.jpg')],
     tag: 'Snack favourite'
   },
   {
     id: 'masala', name: 'Masala Cashews', category: 'Flavoured', description: 'A bold, flavourful twist for snack time and get-togethers.',
-    images: ['/images/products/masala-cashews/masala-cashews-01.jpg'],
+    images: [imageUrl('/images/products/masala-cashews/masala-cashews-01.jpg')],
     tag: 'Spicy favourite'
   },
   {
     id: 'garam-masala', name: 'Garam Masala Cashews', category: 'Flavoured', description: 'A savoury cashew snack seasoned with garam masala.',
-    images: ['/images/products/garam-masala-cashews/garam-masala-cashews-01.jpg'],
+    images: [imageUrl('/images/products/garam-masala-cashews/garam-masala-cashews-01.jpg')],
     tag: 'Spiced favourite'
   },
   {
     id: 'peri-peri', name: 'Peri Peri Cashews', category: 'Flavoured', description: 'A bold peri peri flavour for a lively, savoury snack.',
-    images: ['/images/products/peri-peri-cashews/peri-peri-cashews-01.jpg'],
+    images: [imageUrl('/images/products/peri-peri-cashews/peri-peri-cashews-01.jpg')],
     tag: 'Spicy favourite'
   },
   {
     id: 'pudina-mirchi', name: 'Pudina Mirchi Cashews', category: 'Flavoured', description: 'A refreshing mint and chilli flavour in every crunchy bite.',
-    images: ['/images/products/pudina-mirchi-cashews/pudina-mirchi-cashews-01.jpg'],
+    images: [imageUrl('/images/products/pudina-mirchi-cashews/pudina-mirchi-cashews-01.jpg')],
     tag: 'Fresh favourite'
   },
   {
     id: 'kaju-modak', name: 'Kaju Modak', category: 'Special', description: 'Kaju Modak is available in packaging. Ask us about pack options and availability.',
-    images: ['/images/products/kaju-modak/kaju-modak-01.png', '/images/products/kaju-modak/kaju-modak-02.png'],
+    images: [imageUrl('/images/products/kaju-modak/kaju-modak-01.png'), imageUrl('/images/products/kaju-modak/kaju-modak-02.png')],
     tag: 'Special treat'
   },
   {
     id: 'cashew-splits', name: 'Cashew Splits', category: 'Cooking', description: 'Great for sweets, gravies, baking and everyday cooking.',
-    images: ['/images/products/cashew-splits/cashew-splits-01.jpg', '/images/products/cashew-splits/cashew-splits-02.jpg'],
+    images: [imageUrl('/images/products/cashew-splits/cashew-splits-01.jpg'), imageUrl('/images/products/cashew-splits/cashew-splits-02.jpg')],
     tag: 'Kitchen essential'
   },
   {
     id: 'cashew-pieces', name: 'Cashew Pieces', category: 'Cooking', description: 'Convenient pieces for kheer, biryani, desserts and recipes.',
-    images: ['/images/products/cashew-pieces/cashew-pieces-01.jpg', '/images/products/cashew-pieces/cashew-pieces-02.jpg'],
+    images: [imageUrl('/images/products/cashew-pieces/cashew-pieces-01.jpg'), imageUrl('/images/products/cashew-pieces/cashew-pieces-02.jpg')],
     tag: 'Great for recipes'
   }
 ];
@@ -63,10 +64,10 @@ const products = [
 const categories = ['All', 'Classic', 'Premium', 'Flavoured', 'Cooking', 'Special'];
 const packSizes = ['250 g', '500 g', '1 kg', '5 kg', '10 kg', 'custom'];
 const farmPhotos = [
-  { image: '/images/farm-processing/cashew-orchard.png', titleKey: 'farmOrchardTitle', copyKey: 'farmOrchardCopy', altKey: 'farmOrchardAlt' },
-  { image: '/images/farm-processing/cashew-blossoms.png', titleKey: 'farmBlossomsTitle', copyKey: 'farmBlossomsCopy', altKey: 'farmBlossomsAlt' },
-  { image: '/images/farm-processing/cashew-fruit.png', titleKey: 'farmFruitTitle', copyKey: 'farmFruitCopy', altKey: 'farmFruitAlt' },
-  { image: '/images/farm-processing/cashew-processing.png', titleKey: 'farmProcessingTitle', copyKey: 'farmProcessingCopy', altKey: 'farmProcessingAlt' }
+  { image: imageUrl('/images/farm-processing/cashew-orchard.png'), titleKey: 'farmOrchardTitle', copyKey: 'farmOrchardCopy', altKey: 'farmOrchardAlt' },
+  { image: imageUrl('/images/farm-processing/cashew-blossoms.png'), titleKey: 'farmBlossomsTitle', copyKey: 'farmBlossomsCopy', altKey: 'farmBlossomsAlt' },
+  { image: imageUrl('/images/farm-processing/cashew-fruit.png'), titleKey: 'farmFruitTitle', copyKey: 'farmFruitCopy', altKey: 'farmFruitAlt' },
+  { image: imageUrl('/images/farm-processing/cashew-processing.png'), titleKey: 'farmProcessingTitle', copyKey: 'farmProcessingCopy', altKey: 'farmProcessingAlt' }
 ];
 
 const copy = {
@@ -512,7 +513,7 @@ function App() {
       <div className="announcement">{t('announcement')}</div>
       <header className="header">
         <a className="brand" href="#home" aria-label="Shri Sai Cashew Products home">
-          <img className="brand-logo" src="/images/logo.png" alt="" />
+          <img className="brand-logo" src={imageUrl('/images/logo.png')} alt="" />
         </a>
         <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen ? <X /> : <Menu />}</button>
         <nav className={mobileOpen ? 'nav open' : 'nav'}>
@@ -530,11 +531,11 @@ function App() {
 
       <main>
         <section className="hero" id="home">
-          <img className="hero-banner" src="/images/cashew-brand-banner.jpeg" alt={t('heroBannerAlt')} />
+          <img className="hero-banner" src={imageUrl('/images/cashew-brand-banner.jpeg')} alt={t('heroBannerAlt')} />
           <div className="slogan-slider" role="region" aria-label={t('brandSlogan')}>
             <div className="slogan-track" aria-hidden="true">
-              <div className="slogan-group"><img src="/images/logo.png" alt="" /><span>{t('brandSlogan')}</span><img src="/images/logo.png" alt="" /></div>
-              <div className="slogan-group"><img src="/images/logo.png" alt="" /><span>{t('brandSlogan')}</span><img src="/images/logo.png" alt="" /></div>
+              <div className="slogan-group"><img src={imageUrl('/images/logo.png')} alt="" /><span>{t('brandSlogan')}</span><img src={imageUrl('/images/logo.png')} alt="" /></div>
+              <div className="slogan-group"><img src={imageUrl('/images/logo.png')} alt="" /><span>{t('brandSlogan')}</span><img src={imageUrl('/images/logo.png')} alt="" /></div>
             </div>
           </div>
           <div className="hero-content">
@@ -576,7 +577,7 @@ function App() {
         <section className="shop-section section-wrap" id="shop">
           <div className="section-heading">
             <div><p className="eyebrow gold-text">{t('collection')}</p><h2>{t('selection')}</h2></div>
-            <div className="collection-aside"><img src="/images/products/assortment/assortment-tray.png" alt={t('assortmentAlt')} loading="lazy" /><p>{t('selectionSub')}</p></div>
+            <div className="collection-aside"><img src={imageUrl('/images/products/assortment/assortment-tray.png')} alt={t('assortmentAlt')} loading="lazy" /><p>{t('selectionSub')}</p></div>
           </div>
           <div className="filters" role="group" aria-label={t('filterLabel')}>
             {categories.map(c => <button key={c} className={activeCategory === c ? 'filter active' : 'filter'} onClick={() => setActiveCategory(c)}>{t(categoryCopyKeys[c])}</button>)}
@@ -616,7 +617,7 @@ function App() {
         <section className="contact-section section-wrap" id="contact">
           <div className="owner-details">
             <div className="owner-profile">
-              <img className="owner-portrait" src="/images/owner/gopinath-gurav.jpeg" alt={t('ownerPhotoAlt')} loading="lazy" />
+              <img className="owner-portrait" src={imageUrl('/images/owner/gopinath-gurav.jpeg')} alt={t('ownerPhotoAlt')} loading="lazy" />
               <div className="owner-profile-copy">
                 <p className="eyebrow gold-text">{t('ownerEyebrow')}</p>
                 <h2>{t('ownerName')}</h2>
@@ -625,8 +626,8 @@ function App() {
               </div>
             </div>
             <div className="owner-banner-grid">
-              <a href="/images/banners/owner-delivery-banner.jpeg" target="_blank" rel="noreferrer" aria-label={t('ownerBannerAlt')}><img src="/images/banners/owner-delivery-banner.jpeg" alt="" loading="lazy" /></a>
-              <a href="/images/banners/product-range-banner.jpeg" target="_blank" rel="noreferrer" aria-label={t('productBannerAlt')}><img src="/images/banners/product-range-banner.jpeg" alt="" loading="lazy" /></a>
+              <a href={imageUrl('/images/banners/owner-delivery-banner.jpeg')} target="_blank" rel="noreferrer" aria-label={t('ownerBannerAlt')}><img src={imageUrl('/images/banners/owner-delivery-banner.jpeg')} alt="" loading="lazy" /></a>
+              <a href={imageUrl('/images/banners/product-range-banner.jpeg')} target="_blank" rel="noreferrer" aria-label={t('productBannerAlt')}><img src={imageUrl('/images/banners/product-range-banner.jpeg')} alt="" loading="lazy" /></a>
             </div>
           </div>
           <div className="contact-panel">
@@ -704,7 +705,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer"><a className="brand" href="#home" aria-label="Shri Sai Cashew Products home"><img className="brand-logo" src="/images/logo.png" alt="" /></a><div className="footer-slogan"><img src="/images/logo.png" alt="" /><span>{t('brandSlogan')}</span><img src="/images/logo.png" alt="" /></div><div className="footer-map"><h2>{t('mapTitle')}</h2><iframe title={t('mapTitle')} src={BUSINESS_LOCATION_MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a href={BUSINESS_LOCATION_URL} target="_blank" rel="noreferrer"><MapPin size={16}/>{t('openMap')}<ArrowUpRight size={15}/></a></div><p>{t('footerTagline')}</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Shri Sai Cashew Products. {t('rightsReserved')}</span><span>{t('footerEnd')}</span></div></footer>
+      <footer className="footer"><a className="brand" href="#home" aria-label="Shri Sai Cashew Products home"><img className="brand-logo" src={imageUrl('/images/logo.png')} alt="" /></a><div className="footer-slogan"><img src={imageUrl('/images/logo.png')} alt="" /><span>{t('brandSlogan')}</span><img src={imageUrl('/images/logo.png')} alt="" /></div><div className="footer-map"><h2>{t('mapTitle')}</h2><iframe title={t('mapTitle')} src={BUSINESS_LOCATION_MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a href={BUSINESS_LOCATION_URL} target="_blank" rel="noreferrer"><MapPin size={16}/>{t('openMap')}<ArrowUpRight size={15}/></a></div><p>{t('footerTagline')}</p><div className="footer-bottom"><span>© {new Date().getFullYear()} Shri Sai Cashew Products. {t('rightsReserved')}</span><span>{t('footerEnd')}</span></div></footer>
       <button className="floating-wa" aria-label={t('chat')} onClick={() => generalWhatsApp('waGeneral')}><MessageCircle/><span>{t('chat')}</span></button>
     </div>
   );
