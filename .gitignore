@@ -1,0 +1,14 @@
+local-data/
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+**/*service-account*.json
+**/google-credentials*.json
+**/credentials.json
