@@ -14,16 +14,19 @@ When the local dev server starts, it creates `local-data\offers.xlsx` in the pro
 
 Keep the workbook closed in Excel while entries are being submitted. To choose another local workbook path, set `OFFERS_WORKBOOK_PATH` in the terminal before running `npm run dev`. The local form writes only to this workbook. The local offers API is available only through the development server and must not be exposed publicly.
 
-## Cloudflare Pages and Google Sheets
-The production offers form uses the Cloudflare Pages Function at `functions\api\offers.js`. Set the Pages build command to `npm run build` and the output directory to `dist`. The `Offers` tab must use these row-one headers, in order: `Received at (UTC)`, `Name`, `Contact number`, `Email`, `Address`, `Offers consent`. If the tab is empty, the function creates this header row; if existing headers differ, it rejects the submission rather than writing into unknown columns.
+## GitHub Pages offers form and Google Sheets
+GitHub Pages serves only static files, so it cannot run the offers API itself. The production form sends entries to the separate Cloudflare Worker in `worker.js`, which calls the shared handler in `functions\api\offers.js`. The Worker allows requests only from `https://hacked17.github.io`, checks Cloudflare Turnstile, and appends to the `Offers` worksheet.
 
-Enable the Google Sheets API for a Google Cloud service account, then share the Sheet as an editor with that service account. Keep the Sheet restricted: only your two human accounts and the server-side service account should have access. Configure these Cloudflare Pages Function variables:
-- `GOOGLE_SHEET_ID` — the ID in the Sheet URL.
-- `GOOGLE_SERVICE_ACCOUNT_EMAIL` — the service account email.
-- `GOOGLE_PRIVATE_KEY` — secret containing the service account private key.
-- `TURNSTILE_SECRET_KEY` — secret from the Cloudflare Turnstile widget.
+The `Offers` tab must have these row-one headers, in order: `Received at (UTC)`, `Name`, `Contact number`, `Email`, `Address`, `Offers consent`. If the tab is empty, the handler creates this header row; if existing headers differ, it rejects the submission rather than writing into unknown columns. Enable the Google Sheets API for a Google Cloud service account and share the Sheet as an editor with that account. Keep the Sheet restricted to authorized people and the service account.
 
-Set `VITE_TURNSTILE_SITE_KEY` as a Cloudflare Pages build variable (the public site key is not a secret). Configure the Turnstile widget for the live website hostname. Never put the Google private key or Turnstile secret in frontend code, `.env.example`, or GitHub. The live form remains disabled until its public Turnstile site key is configured. Local development continues to use `local-data\offers.xlsx` and does not require Google credentials.
+To configure production submissions:
+1. In GitHub repository **Settings → Secrets and variables → Actions → Secrets**, add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, and `TURNSTILE_SECRET_KEY`. The Cloudflare token needs permission to manage Workers. These values must remain secrets; never commit them or enter them in chat.
+2. In Cloudflare, enable the account's `workers.dev` subdomain. In the Cloudflare dashboard, configure a Turnstile widget for the hostname `hacked17.github.io`.
+3. In GitHub **Actions**, run **Deploy Offers API to Cloudflare Workers**. Its deployment log shows the Worker URL.
+4. In GitHub repository **Settings → Secrets and variables → Actions → Variables**, add `VITE_OFFERS_API_URL` with the Worker URL followed by `/api/offers`, and `VITE_TURNSTILE_SITE_KEY` with the public Turnstile site key.
+5. Run **Deploy Sai Cashew Website to GitHub Pages** again. The form stays disabled until both public variables are set.
+
+The Worker uses `OFFERS_ALLOWED_ORIGIN` from `wrangler.jsonc`; update it if the public site hostname changes. Local development continues to use `local-data\offers.xlsx` and does not require Google credentials.
 
 ## Replacing product images
 The replaceable images are in `public\images`. The homepage banner and product galleries use these files:

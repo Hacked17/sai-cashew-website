@@ -206,3 +206,10 @@
 @media(max-width:650px){.owner-banner-grid{gap:8px}.owner-role{font-size:14px}.contact-panel-heading h3{font-size:20px}.footer .footer-slogan{gap:9px;padding:12px 8px;font-size:16px}.footer .footer-slogan img{width:32px;height:32px}.footer-map iframe{height:230px}}
 @media(max-width:900px){.owner-profile{grid-template-columns:1fr;gap:18px}.owner-portrait{max-height:440px}.owner-profile-copy h2{font-size:clamp(36px,7vw,46px)}}
 @media(prefers-reduced-motion:reduce){.slogan-group:nth-child(2){display:none}}
+.announcement{height:auto;min-height:30px;padding:6px 12px;text-align:center}
+.announcement span{display:block;min-width:0;max-width:100%;line-height:1.35;white-space:normal;text-align:center}
+.product-card{display:flex;flex-direction:column}
+.product-info{display:flex;flex:1;flex-direction:column}
+.product-bottom{margin-top:auto}
+.order-button{height:44px;min-height:44px;white-space:nowrap}
+@media(max-width:650px){.announcement{min-height:38px;padding:6px 10px}.announcement span{font-size:8px;letter-spacing:.5px}}

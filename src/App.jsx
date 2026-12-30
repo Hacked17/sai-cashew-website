@@ -487,6 +487,10 @@ function App() {
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() || '';
   const localOffers = import.meta.env.DEV;
+  const offersApiUrl = localOffers
+    ? '/api/offers'
+    : import.meta.env.VITE_OFFERS_API_URL?.trim() || '';
+  const offersConfigured = localOffers || Boolean(turnstileSiteKey && offersApiUrl);
   const t = key => copy[language][key] || copy.en[key] || key;
 
   const visibleProducts = useMemo(() => activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory), [activeCategory]);
@@ -510,7 +514,7 @@ function App() {
 
   return (
     <div className="site-shell" data-theme={theme} lang={language}>
-      <div className="announcement">{t('announcement')}</div>
+      <div className="announcement"><span>{t('announcement')}</span></div>
       <header className="header">
         <a className="brand" href="#home" aria-label="Shri Sai Cashew Products home">
           <img className="brand-logo" src={imageUrl('/images/logo.png')} alt="" />
@@ -644,7 +648,7 @@ function App() {
           <div className="offers-copy"><p className="eyebrow gold-text">{t('offersEyebrow')}</p><h2>{t('offersTitle')}</h2><p>{t(localOffers ? 'offersCopyLocal' : 'offersCopy')}</p></div>
           <form className="offers-form" onSubmit={async e => {
             e.preventDefault();
-            if (!localOffers && !turnstileSiteKey) {
+            if (!offersConfigured) {
               setOffersMessage(t('offersNotConfigured'));
               return;
             }
@@ -657,7 +661,7 @@ function App() {
             setOffersSubmitting(true);
             setOffersMessage('');
             try {
-              const response = await fetch('/api/offers', {
+              const response = await fetch(offersApiUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -690,15 +694,15 @@ function App() {
               setOffersSubmitting(false);
             }
           }}>
-            {!localOffers && turnstileSiteKey && <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} onError={setTurnstileError} resetKey={turnstileResetKey} />}
-            {!localOffers && !turnstileSiteKey && <p className="offers-status" role="alert">{t('offersNotConfigured')}</p>}
+            {!localOffers && offersConfigured && <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} onError={setTurnstileError} resetKey={turnstileResetKey} />}
+            {!localOffers && !offersConfigured && <p className="offers-status" role="alert">{t('offersNotConfigured')}</p>}
             {!localOffers && turnstileError && <p className="offers-status" role="alert">{t('turnstileLoadFailed')}</p>}
             <label>{t('name')}<input name="name" autoComplete="name" required /></label>
             <label>{t('phone')}<input name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength="20" required /></label>
             <label>{t('email')}<input name="email" type="email" autoComplete="email" required /></label>
             <label>{t('address')}<textarea name="address" autoComplete="street-address" rows="3" required /></label>
             <label className="offers-consent"><input name="consent" type="checkbox" required /><span>{t('consent')}</span></label>
-            <button className="order-button" type="submit" disabled={offersSubmitting || (!localOffers && (!turnstileSiteKey || !turnstileToken))}><PackageCheck size={17}/>{offersSubmitting ? t('savingOffers') : t('submitOffers')}</button>
+            <button className="order-button" type="submit" disabled={offersSubmitting || !offersConfigured || (!localOffers && !turnstileToken)}><PackageCheck size={17}/>{offersSubmitting ? t('savingOffers') : t('submitOffers')}</button>
             {offersMessage && <p className="offers-status" role="status">{offersMessage}</p>}
             <p className="privacy-note">{t(localOffers ? 'privacyNoteLocal' : 'privacyNote')}</p>
           </form>

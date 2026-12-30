@@ -160,7 +160,7 @@ async function createGoogleAccessToken(env) {
   return tokenData.access_token;
 }
 
-async function verifyTurnstile(token, request, secret) {
+async function verifyTurnstile(token, request, secret, allowedHostname) {
   const formData = new URLSearchParams({ secret, response: token });
   const clientIp = request.headers.get('CF-Connecting-IP');
   if (clientIp) formData.set('remoteip', clientIp);
@@ -176,7 +176,7 @@ async function verifyTurnstile(token, request, secret) {
   const result = await response.json();
   return result.success === true
     && result.action === 'offers'
-    && result.hostname === new URL(request.url).hostname;
+    && result.hostname === allowedHostname;
 }
 
 function sheetsRangeUrl(sheetId, range) {
@@ -240,7 +240,19 @@ async function appendToGoogleSheet(details, env, accessToken) {
 
 export async function onRequestPost({ request, env }) {
   const requestUrl = new URL(request.url);
-  if (request.headers.get('origin') !== requestUrl.origin) {
+  const allowedOrigin = env.OFFERS_ALLOWED_ORIGIN || requestUrl.origin;
+  let allowedHostname;
+  try {
+    const parsedAllowedOrigin = new URL(allowedOrigin);
+    if (parsedAllowedOrigin.origin !== allowedOrigin) {
+      return jsonResponse(503, { error: 'The offers API has an invalid allowed-origin configuration.' });
+    }
+    allowedHostname = parsedAllowedOrigin.hostname;
+  } catch {
+    return jsonResponse(503, { error: 'The offers API has an invalid allowed-origin configuration.' });
+  }
+
+  if (request.headers.get('origin') !== allowedOrigin) {
     return jsonResponse(403, { error: 'Offers can only be submitted from this site.' });
   }
 
@@ -261,7 +273,12 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    const verified = await verifyTurnstile(details.turnstileToken, request, env.TURNSTILE_SECRET_KEY);
+    const verified = await verifyTurnstile(
+      details.turnstileToken,
+      request,
+      env.TURNSTILE_SECRET_KEY,
+      allowedHostname
+    );
     if (!verified) {
       return jsonResponse(403, { error: 'The security check failed. Please try again.' });
     }

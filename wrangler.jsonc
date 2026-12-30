@@ -1,0 +1,9 @@
+{
+  "name": "sai-cashew-offers-api",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "vars": {
+    "OFFERS_ALLOWED_ORIGIN": "https://hacked17.github.io"
+  }
+}

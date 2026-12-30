@@ -24,8 +24,8 @@ const submission = {
   turnstileToken: 'verified-token'
 };
 
-function makeRequest(body, origin = 'https://store.example') {
-  return new Request('https://store.example/api/offers', {
+function makeRequest(body, origin = 'https://store.example', url = 'https://store.example/api/offers') {
+  return new Request(url, {
     method: 'POST',
     headers: {
       Origin: origin,
@@ -73,7 +73,8 @@ test('verifies Turnstile, initializes an empty Offers tab and appends the expect
     GOOGLE_SHEET_ID: 'sheet_123',
     GOOGLE_SERVICE_ACCOUNT_EMAIL: 'offers@example.iam.gserviceaccount.com',
     GOOGLE_PRIVATE_KEY: privateKey,
-    TURNSTILE_SECRET_KEY: 'test-secret'
+    TURNSTILE_SECRET_KEY: 'test-secret',
+    OFFERS_ALLOWED_ORIGIN: 'https://store.example'
   };
   const originalFetch = globalThis.fetch;
   const calls = [];
@@ -99,7 +100,7 @@ test('verifies Turnstile, initializes an empty Offers tab and appends the expect
 
   try {
     const response = await onRequestPost({
-      request: makeRequest(submission),
+      request: makeRequest(submission, 'https://store.example', 'https://offers-api.example/api/offers'),
       env
     });
     assert.equal(response.status, 201);
