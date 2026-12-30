@@ -153,7 +153,7 @@
 @media(max-width:900px){.header-actions{gap:7px}.language-control span{display:none}.offers-section{gap:35px}}
 @media(max-width:650px){.header{gap:0}.menu-toggle{margin-right:7px}.header-actions{gap:5px}.language-control select{max-width:84px;padding:6px 3px;font-size:10px}.theme-toggle{width:32px;height:32px}.header-actions .header-cta{padding:8px}.offers-section{padding:65px 0;grid-template-columns:1fr;gap:22px}.offers-form{padding:18px;gap:13px}.offers-form>label{font-size:10px}}
 .offers-form .order-button:disabled{opacity:.65;cursor:wait}
-.turnstile-widget{display:flex;min-height:65px;justify-content:center}
+.google-form-target{position:absolute;width:1px;height:1px;left:-10000px;top:auto;border:0;visibility:hidden}
 .farm-section{padding:35px 0 85px}
 .farm-heading{max-width:720px;margin:0 auto 32px;text-align:center}
 .farm-heading h2{font-size:clamp(36px,4.8vw,54px);line-height:1.12;margin:12px 0}

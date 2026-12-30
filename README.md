@@ -14,19 +14,14 @@ When the local dev server starts, it creates `local-data\offers.xlsx` in the pro
 
 Keep the workbook closed in Excel while entries are being submitted. To choose another local workbook path, set `OFFERS_WORKBOOK_PATH` in the terminal before running `npm run dev`. The local form writes only to this workbook. The local offers API is available only through the development server and must not be exposed publicly.
 
-## GitHub Pages offers form and Google Sheets
-GitHub Pages serves only static files, so it cannot run the offers API itself. The production form sends entries to the separate Cloudflare Worker in `worker.js`, which calls the shared handler in `functions\api\offers.js`. The Worker allows requests only from `https://hacked17.github.io`, checks Cloudflare Turnstile, and appends to the `Offers` worksheet.
+## GitHub Pages offers form and Google Forms
+On GitHub Pages, the custom storefront form submits the answers to the public Google Form in a hidden frame, so visitors stay on the website. The form must allow responses from anyone with its link and keep the required Name, Email, Contact Number, Address, and consent questions.
 
-The `Offers` tab must have these row-one headers, in order: `Received at (UTC)`, `Name`, `Contact number`, `Email`, `Address`, `Offers consent`. If the tab is empty, the handler creates this header row; if existing headers differ, it rejects the submission rather than writing into unknown columns. Enable the Google Sheets API for a Google Cloud service account and share the Sheet as an editor with that account. Keep the Sheet restricted to authorized people and the service account.
+The Google Forms `formResponse` endpoint is not an official submission API. The site cannot read Google's cross-origin response, so it cannot confirm that a submission was accepted or recorded; the status message says so, and visitors should check with the store before retrying. Do not treat the browser message as proof that a response reached the sheet.
 
-To configure production submissions:
-1. In GitHub repository **Settings → Secrets and variables → Actions → Secrets**, add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`, and `TURNSTILE_SECRET_KEY`. The Cloudflare token needs permission to manage Workers. These values must remain secrets; never commit them or enter them in chat.
-2. In Cloudflare, enable the account's `workers.dev` subdomain. In the Cloudflare dashboard, configure a Turnstile widget for the hostname `hacked17.github.io`.
-3. In GitHub **Actions**, run **Deploy Offers API to Cloudflare Workers**. Its deployment log shows the Worker URL.
-4. In GitHub repository **Settings → Secrets and variables → Actions → Variables**, add `VITE_OFFERS_API_URL` with the Worker URL followed by `/api/offers`, and `VITE_TURNSTILE_SITE_KEY` with the public Turnstile site key.
-5. Run **Deploy Sai Cashew Website to GitHub Pages** again. The form stays disabled until both public variables are set.
+Responses appear in the spreadsheet linked from the form editor's **Responses → View in Sheets**. The spreadsheet's own sharing settings control who can read customer details; do not make it public. The field IDs are mapped in `src\googleFormSubmission.js`; if questions are deleted and recreated or the form is replaced, update those IDs.
 
-The Worker uses `OFFERS_ALLOWED_ORIGIN` from `wrangler.jsonc`; update it if the public site hostname changes. Local development continues to use `local-data\offers.xlsx` and does not require Google credentials.
+The current GitHub Pages form does not use the Cloudflare Worker or require GitHub secrets and variables. The Worker files remain in the repository as a separate backend implementation. Local development continues to save to `local-data\offers.xlsx` and does not submit to Google Forms.
 
 ## Replacing product images
 The replaceable images are in `public\images`. The homepage banner and product galleries use these files:

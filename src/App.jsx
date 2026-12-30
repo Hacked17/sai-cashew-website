@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Menu, X, MessageCircle, ArrowUpRight, Leaf, ShieldCheck, PackageCheck, Truck, MapPin, Phone, Mail, ChevronDown, ChevronLeft, ChevronRight, Sun, Moon } from 'lucide-react';
+import { createGoogleFormEntries, GOOGLE_FORM_RESPONSE_TARGET, GOOGLE_FORM_RESPONSE_URL } from './googleFormSubmission.js';
 
 // IMPORTANT: Replace this with the business WhatsApp number in international format.
 // India example: 919876543210 (country code + number, no +, spaces or dashes).
@@ -132,17 +133,18 @@ const copy = {
     withCare: 'WITH CARE', rightsReserved: 'All rights reserved.',
     offersEyebrow: 'STAY IN THE LOOP', offersTitle: 'Get offers and updates.',
     offersCopyLocal: 'Sign up to receive new product, offer and store updates. Your details are saved to the local Excel workbook on this computer.',
-    offersCopy: 'Sign up for product, offer and store updates. Your details are sent securely to our private offers sheet, accessible only to authorized store administrators.',
+    offersCopy: 'Sign up for product, offer and store updates. Your details are submitted to our Google Form and its linked response sheet.',
     name: 'Full name', phone: 'Contact number', email: 'Email address', address: 'Address',
     consent: 'I consent to sharing these details with Shri Sai Cashew Products for offers and updates, and storing them in its private offers spreadsheet.',
     submitOffers: 'Save details for offers', savingOffers: 'Saving…',
     privacyNoteLocal: 'Submitting saves your details in local-data/offers.xlsx inside this project. They are not sent to WhatsApp or uploaded online.',
-    privacyNote: 'Your details are sent through Cloudflare to our restricted Google Sheet, accessible only to authorized store administrators and the app backend. Cloudflare Turnstile checks the form; details are not sent to WhatsApp.',
+    privacyNote: 'Your details are sent to the store’s Google Form and its linked response sheet, subject to that sheet’s sharing settings. This site cannot confirm that Google recorded a response. Details are not sent to WhatsApp.',
     offersSaved: 'Your details were saved to the offers spreadsheet.',
     saveFailed: 'Could not save your details.',
+    sendingOffers: 'Sending…',
+    offersSentUnverified: 'Submission started. This site cannot verify whether Google accepted or recorded it; check the response sheet before trying again.',
+    googleFormSubmitFailed: 'Could not start the Google Forms submission.',
     offersNotConfigured: 'The online offers form is not configured yet. Please contact the store on WhatsApp.',
-    turnstileRequired: 'Complete the security check before submitting.',
-    turnstileLoadFailed: 'The security check could not load. Refresh the page and try again.',
     productWhole: 'Whole Cashews W320', descWhole: 'A versatile everyday favourite with a naturally rich, creamy bite.',
     productPremium: 'Premium Cashews W240', descPremium: 'Larger kernels selected for a satisfying crunch and premium finish.',
     productRoasted: 'Roasted & Salted', descRoasted: 'Gently roasted and lightly salted for a savoury, crunchy snack.',
@@ -221,17 +223,18 @@ const copy = {
     withCare: 'सावधानी से', rightsReserved: 'सर्वाधिकार सुरक्षित।',
     offersEyebrow: 'अपडेट पाते रहें', offersTitle: 'ऑफ़र और नई जानकारी पाएँ।',
     offersCopyLocal: 'नए उत्पादों, ऑफ़र और दुकान की जानकारी पाने के लिए फ़ॉर्म भरें। आपकी जानकारी इस कंप्यूटर की स्थानीय Excel शीट में सहेजी जाएगी।',
-    offersCopy: 'नए उत्पादों, ऑफ़र और दुकान की जानकारी के लिए फ़ॉर्म भरें। आपकी जानकारी सुरक्षित रूप से निजी ऑफ़र शीट में भेजी जाएगी, जिसे केवल अधिकृत स्टोर प्रशासक देख सकते हैं।',
+    offersCopy: 'नए उत्पादों, ऑफ़र और दुकान की जानकारी के लिए फ़ॉर्म भरें। आपकी जानकारी स्टोर के Google फ़ॉर्म और उससे जुड़ी शीट में भेजी जाएगी।',
     name: 'पूरा नाम', phone: 'संपर्क नंबर', email: 'ईमेल पता', address: 'पता',
     consent: 'मैं ऑफ़र और अपडेट पाने के लिए यह जानकारी श्री साई काजू प्रोडक्ट्स के साथ साझा करने और उनकी निजी ऑफ़र शीट में सहेजने की सहमति देता/देती हूँ।',
     submitOffers: 'ऑफ़र के लिए जानकारी सहेजें', savingOffers: 'सहेजा जा रहा है…',
     privacyNoteLocal: 'भेजने पर जानकारी इस प्रोजेक्ट की local-data/offers.xlsx फ़ाइल में सहेजी जाएगी। यह WhatsApp पर नहीं भेजी जाएगी और न ही ऑनलाइन अपलोड होगी।',
-    privacyNote: 'आपकी जानकारी Cloudflare के माध्यम से हमारी प्रतिबंधित Google शीट में भेजी जाएगी, जिसे केवल अधिकृत स्टोर प्रशासक और ऐप बैकएंड देख सकते हैं। Cloudflare Turnstile फ़ॉर्म की सुरक्षा जाँच करता है; जानकारी WhatsApp पर नहीं भेजी जाती।',
+    privacyNote: 'आपकी जानकारी स्टोर के Google फ़ॉर्म और उससे जुड़ी शीट में भेजी जाती है; शीट की साझाकरण सेटिंग के अनुसार ही उसे देखा जा सकता है। यह साइट पुष्टि नहीं कर सकती कि Google ने जवाब दर्ज किया या नहीं। जानकारी WhatsApp पर नहीं भेजी जाती।',
     offersSaved: 'आपकी जानकारी ऑफ़र स्प्रेडशीट में सहेज दी गई है।',
     saveFailed: 'जानकारी सहेजी नहीं जा सकी।',
+    sendingOffers: 'भेजा जा रहा है…',
+    offersSentUnverified: 'सबमिशन शुरू हुआ। यह साइट पुष्टि नहीं कर सकती कि Google ने इसे स्वीकार या दर्ज किया या नहीं; दोबारा भेजने से पहले प्रतिक्रिया शीट जाँचें।',
+    googleFormSubmitFailed: 'Google फ़ॉर्म सबमिशन शुरू नहीं हो सका।',
     offersNotConfigured: 'ऑनलाइन ऑफ़र फ़ॉर्म अभी सेट नहीं है। कृपया WhatsApp पर स्टोर से संपर्क करें।',
-    turnstileRequired: 'सबमिट करने से पहले सुरक्षा जाँच पूरी करें।',
-    turnstileLoadFailed: 'सुरक्षा जाँच लोड नहीं हो सकी। पेज रीफ़्रेश करके फिर कोशिश करें।',
     productWhole: 'साबुत काजू W320', descWhole: 'रोज़ाना के लिए बेहतरीन—भरपूर और मलाईदार स्वाद के साथ।',
     productPremium: 'प्रीमियम काजू W240', descPremium: 'बेहतरीन कुरकुरे स्वाद के लिए चुने गए बड़े दाने।',
     productRoasted: 'भुने और नमकीन', descRoasted: 'हल्के भुने और नमक के साथ तैयार, स्वादिष्ट व कुरकुरे काजू।',
@@ -310,17 +313,18 @@ const copy = {
     withCare: 'काळजीपूर्वक', rightsReserved: 'सर्व हक्क राखीव.',
     offersEyebrow: 'नवीन माहिती मिळवा', offersTitle: 'ऑफर्स आणि अपडेट्स मिळवा.',
     offersCopyLocal: 'नवीन उत्पादने, ऑफर्स आणि दुकानाच्या अपडेट्ससाठी हा फॉर्म भरा. तुमची माहिती या संगणकावरील स्थानिक Excel शीटमध्ये साठवली जाईल.',
-    offersCopy: 'नवीन उत्पादने, ऑफर्स आणि दुकानाच्या अपडेट्ससाठी फॉर्म भरा. तुमची माहिती सुरक्षितपणे खासगी ऑफर्स शीटमध्ये पाठवली जाईल; ती फक्त अधिकृत स्टोअर प्रशासक पाहू शकतील.',
+    offersCopy: 'नवीन उत्पादने, ऑफर्स आणि दुकानाच्या अपडेट्ससाठी फॉर्म भरा. तुमची माहिती स्टोअरच्या Google फॉर्म आणि त्याच्याशी जोडलेल्या शीटमध्ये पाठवली जाईल.',
     name: 'पूर्ण नाव', phone: 'संपर्क क्रमांक', email: 'ईमेल पत्ता', address: 'पत्ता',
     consent: 'ऑफर्स आणि अपडेट्ससाठी ही माहिती श्री साई काजू प्रॉडक्ट्ससोबत शेअर करून त्यांच्या खासगी ऑफर्स शीटमध्ये साठवण्यास मी संमती देतो/देते.',
     submitOffers: 'ऑफर्ससाठी माहिती साठवा', savingOffers: 'साठवत आहे…',
     privacyNoteLocal: 'सबमिट केल्यावर माहिती या प्रकल्पातील local-data/offers.xlsx फाइलमध्ये साठवली जाईल. ती WhatsApp वर पाठवली जाणार नाही किंवा ऑनलाइन अपलोड केली जाणार नाही.',
-    privacyNote: 'तुमची माहिती Cloudflare द्वारे आमच्या मर्यादित Google शीटमध्ये पाठवली जाईल. ती फक्त अधिकृत स्टोअर प्रशासक आणि अॅप बॅकएंड पाहू शकतात. Cloudflare Turnstile फॉर्मची सुरक्षा तपासणी करते; माहिती WhatsApp वर पाठवली जात नाही.',
+    privacyNote: 'तुमची माहिती स्टोअरच्या Google फॉर्म आणि त्याच्याशी जोडलेल्या शीटमध्ये पाठवली जाते; ती शीटच्या शेअरिंग सेटिंगनुसार पाहता येते. Google ने प्रतिसाद नोंदवला की नाही याची ही साइट पुष्टी करू शकत नाही. माहिती WhatsApp वर पाठवली जात नाही.',
     offersSaved: 'तुमची माहिती ऑफर्स स्प्रेडशीटमध्ये साठवली आहे.',
     saveFailed: 'तुमची माहिती साठवता आली नाही.',
+    sendingOffers: 'पाठवत आहे…',
+    offersSentUnverified: 'सबमिशन सुरू झाले. Google ने ते स्वीकारले किंवा नोंदवले की नाही याची ही साइट पुष्टी करू शकत नाही; पुन्हा पाठवण्यापूर्वी प्रतिसाद शीट तपासा.',
+    googleFormSubmitFailed: 'Google फॉर्म सबमिशन सुरू करता आले नाही.',
     offersNotConfigured: 'ऑनलाइन ऑफर्स फॉर्म अजून सेट केलेला नाही. कृपया WhatsApp वर स्टोअरशी संपर्क साधा.',
-    turnstileRequired: 'सबमिट करण्यापूर्वी सुरक्षा तपासणी पूर्ण करा.',
-    turnstileLoadFailed: 'सुरक्षा तपासणी लोड झाली नाही. पेज रिफ्रेश करून पुन्हा प्रयत्न करा.',
     productWhole: 'अखंड काजू W320', descWhole: 'रोजच्या वापरासाठी उत्तम—नैसर्गिकरीत्या समृद्ध आणि मलईदार चव.',
     productPremium: 'प्रीमियम काजू W240', descPremium: 'उत्तम कुरकुरीतपणा आणि दर्जासाठी निवडलेले मोठे दाणे.',
     productRoasted: 'भाजलेले आणि खारवलेले', descRoasted: 'हलके भाजलेले, खारट आणि कुरकुरीत काजू.',
@@ -406,71 +410,6 @@ function ProductSlideshow({ images, alt, previousLabel, nextLabel, loading = 'la
   );
 }
 
-function TurnstileWidget({ siteKey, onToken, onError, resetKey }) {
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    let widgetId;
-    let script;
-    let rendered = false;
-    const renderWidget = () => {
-      if (rendered || !containerRef.current) return;
-      if (!window.turnstile) {
-        onError(true);
-        return;
-      }
-      rendered = true;
-      try {
-        widgetId = window.turnstile.render(containerRef.current, {
-          sitekey: siteKey,
-          action: 'offers',
-          callback: token => {
-            onError(false);
-            onToken(token);
-          },
-          'expired-callback': () => onToken(''),
-          'error-callback': () => {
-            onError(true);
-            onToken('');
-          }
-        });
-      } catch (error) {
-        console.error('[offers] Could not render the Turnstile widget:', error);
-        onError(true);
-      }
-    };
-    const failToLoad = () => onError(true);
-
-    script = document.querySelector('script[data-turnstile-api]');
-    if (window.turnstile) {
-      renderWidget();
-    } else {
-      if (!script) {
-        script = document.createElement('script');
-        script.dataset.turnstileApi = 'true';
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.async = true;
-        script.defer = true;
-        document.head.appendChild(script);
-      }
-      script.addEventListener('load', renderWidget);
-      script.addEventListener('error', failToLoad);
-    }
-
-    return () => {
-      if (script) {
-        script.removeEventListener('load', renderWidget);
-        script.removeEventListener('error', failToLoad);
-      }
-      if (widgetId !== undefined && window.turnstile) {
-        window.turnstile.remove(widgetId);
-      }
-    };
-  }, [siteKey, onToken, onError, resetKey]);
-
-  return <div ref={containerRef} className="turnstile-widget" />;
-}
-
 function App() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [weights, setWeights] = useState({});
@@ -482,15 +421,8 @@ function App() {
   const [theme, setTheme] = useState('light');
   const [offersMessage, setOffersMessage] = useState('');
   const [offersSubmitting, setOffersSubmitting] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState('');
-  const [turnstileError, setTurnstileError] = useState(false);
-  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
-  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() || '';
   const localOffers = import.meta.env.DEV;
-  const offersApiUrl = localOffers
-    ? '/api/offers'
-    : import.meta.env.VITE_OFFERS_API_URL?.trim() || '';
-  const offersConfigured = localOffers || Boolean(turnstileSiteKey && offersApiUrl);
+  const offersConfigured = localOffers || Boolean(GOOGLE_FORM_RESPONSE_URL);
   const t = key => copy[language][key] || copy.en[key] || key;
 
   const visibleProducts = useMemo(() => activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory), [activeCategory]);
@@ -652,60 +584,73 @@ function App() {
               setOffersMessage(t('offersNotConfigured'));
               return;
             }
-            if (!localOffers && !turnstileToken) {
-              setOffersMessage(t('turnstileRequired'));
-              return;
-            }
             const form = e.currentTarget;
             const formData = new FormData(form);
+            const submission = {
+              name: formData.get('name'),
+              phone: formData.get('phone'),
+              email: formData.get('email'),
+              address: formData.get('address'),
+              consent: formData.get('consent') === 'on'
+            };
             setOffersSubmitting(true);
             setOffersMessage('');
             try {
-              const response = await fetch(offersApiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  name: formData.get('name'),
-                  phone: formData.get('phone'),
-                  email: formData.get('email'),
-                  address: formData.get('address'),
-                  consent: formData.get('consent') === 'on',
-                  turnstileToken: localOffers ? undefined : turnstileToken
-                })
-              });
-              const result = await response.json();
-              if (!response.ok) {
-                throw new Error(result.error || 'The offers spreadsheet rejected this entry.');
-              }
-              setOffersMessage(t('offersSaved'));
-              form.reset();
-              if (!localOffers) {
-                setTurnstileToken('');
-                setTurnstileResetKey(key => key + 1);
+              if (localOffers) {
+                const response = await fetch('/api/offers', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(submission)
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                  throw new Error(result.error || 'The local offers spreadsheet rejected this entry.');
+                }
+                setOffersMessage(t('offersSaved'));
+                form.reset();
+              } else {
+                if (!document.querySelector(`iframe[name="${GOOGLE_FORM_RESPONSE_TARGET}"]`)) {
+                  throw new Error('The background form target is unavailable.');
+                }
+                const googleForm = document.createElement('form');
+                googleForm.method = 'POST';
+                googleForm.action = GOOGLE_FORM_RESPONSE_URL;
+                googleForm.target = GOOGLE_FORM_RESPONSE_TARGET;
+                googleForm.acceptCharset = 'UTF-8';
+                for (const [name, value] of createGoogleFormEntries(submission)) {
+                  const input = document.createElement('input');
+                  input.type = 'hidden';
+                  input.name = name;
+                  input.value = value;
+                  googleForm.appendChild(input);
+                }
+                document.body.appendChild(googleForm);
+                try {
+                  googleForm.submit();
+                } finally {
+                  googleForm.remove();
+                }
+                setOffersMessage(t('offersSentUnverified'));
               }
             } catch (error) {
               const message = error instanceof Error ? error.message : 'Unknown save error.';
-              setOffersMessage(`${t('saveFailed')} ${message}`);
-              if (!localOffers) {
-                setTurnstileToken('');
-                setTurnstileResetKey(key => key + 1);
-              }
+              const errorLabel = localOffers ? t('saveFailed') : t('googleFormSubmitFailed');
+              setOffersMessage(`${errorLabel} ${message}`);
             } finally {
               setOffersSubmitting(false);
             }
           }}>
-            {!localOffers && offersConfigured && <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} onError={setTurnstileError} resetKey={turnstileResetKey} />}
             {!localOffers && !offersConfigured && <p className="offers-status" role="alert">{t('offersNotConfigured')}</p>}
-            {!localOffers && turnstileError && <p className="offers-status" role="alert">{t('turnstileLoadFailed')}</p>}
             <label>{t('name')}<input name="name" autoComplete="name" required /></label>
             <label>{t('phone')}<input name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength="20" required /></label>
             <label>{t('email')}<input name="email" type="email" autoComplete="email" required /></label>
             <label>{t('address')}<textarea name="address" autoComplete="street-address" rows="3" required /></label>
             <label className="offers-consent"><input name="consent" type="checkbox" required /><span>{t('consent')}</span></label>
-            <button className="order-button" type="submit" disabled={offersSubmitting || !offersConfigured || (!localOffers && !turnstileToken)}><PackageCheck size={17}/>{offersSubmitting ? t('savingOffers') : t('submitOffers')}</button>
+            <button className="order-button" type="submit" disabled={offersSubmitting || !offersConfigured}><PackageCheck size={17}/>{offersSubmitting ? t(localOffers ? 'savingOffers' : 'sendingOffers') : t('submitOffers')}</button>
             {offersMessage && <p className="offers-status" role="status">{offersMessage}</p>}
             <p className="privacy-note">{t(localOffers ? 'privacyNoteLocal' : 'privacyNote')}</p>
           </form>
+          {!localOffers && <iframe className="google-form-target" name={GOOGLE_FORM_RESPONSE_TARGET} title="Google Forms response" tabIndex="-1" aria-hidden="true" />}
         </section>
       </main>
 

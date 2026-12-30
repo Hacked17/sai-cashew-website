@@ -36,9 +36,6 @@ jobs:
 
       - name: Build React Vite Website
         run: npm run build
-        env:
-          VITE_OFFERS_API_URL: ${{ vars.VITE_OFFERS_API_URL }}
-          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
 
       - name: Upload production build
         uses: actions/upload-pages-artifact@v3
