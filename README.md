@@ -17,7 +17,7 @@ Keep the workbook closed in Excel while entries are being submitted. To choose a
 ## GitHub Pages offers form and Google Forms
 On GitHub Pages, the custom storefront form submits the answers to the public Google Form in a hidden frame, so visitors stay on the website. The form must allow responses from anyone with its link and keep the required Name, Email, Contact Number, Address, and consent questions.
 
-The Google Forms `formResponse` endpoint is not an official submission API. The site cannot read Google's cross-origin response, so it cannot confirm that a submission was accepted or recorded; the status message says so, and visitors should check with the store before retrying. Do not treat the browser message as proof that a response reached the sheet.
+The Google Forms `formResponse` endpoint is not an official submission API. The site cannot read Google's cross-origin response, so it does not display a success confirmation for production submissions. A request-start error is shown if the site cannot start the submission, but the site cannot confirm that a response was accepted or recorded.
 
 Responses appear in the spreadsheet linked from the form editor's **Responses → View in Sheets**. The spreadsheet's own sharing settings control who can read customer details; do not make it public. The field IDs are mapped in `src\googleFormSubmission.js`; if questions are deleted and recreated or the form is replaced, update those IDs.
 

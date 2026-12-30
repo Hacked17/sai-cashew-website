@@ -138,11 +138,9 @@ const copy = {
     consent: 'I consent to sharing these details with Shri Sai Cashew Products for offers and updates, and storing them in its private offers spreadsheet.',
     submitOffers: 'Save details for offers', savingOffers: 'Saving…',
     privacyNoteLocal: 'Submitting saves your details in local-data/offers.xlsx inside this project. They are not sent to WhatsApp or uploaded online.',
-    privacyNote: 'Your details are sent to the store’s Google Form and its linked response sheet, subject to that sheet’s sharing settings. This site cannot confirm that Google recorded a response. Details are not sent to WhatsApp.',
     offersSaved: 'Your details were saved to the offers spreadsheet.',
     saveFailed: 'Could not save your details.',
     sendingOffers: 'Sending…',
-    offersSentUnverified: 'Submission started. This site cannot verify whether Google accepted or recorded it; check the response sheet before trying again.',
     googleFormSubmitFailed: 'Could not start the Google Forms submission.',
     offersNotConfigured: 'The online offers form is not configured yet. Please contact the store on WhatsApp.',
     productWhole: 'Whole Cashews W320', descWhole: 'A versatile everyday favourite with a naturally rich, creamy bite.',
@@ -228,11 +226,9 @@ const copy = {
     consent: 'मैं ऑफ़र और अपडेट पाने के लिए यह जानकारी श्री साई काजू प्रोडक्ट्स के साथ साझा करने और उनकी निजी ऑफ़र शीट में सहेजने की सहमति देता/देती हूँ।',
     submitOffers: 'ऑफ़र के लिए जानकारी सहेजें', savingOffers: 'सहेजा जा रहा है…',
     privacyNoteLocal: 'भेजने पर जानकारी इस प्रोजेक्ट की local-data/offers.xlsx फ़ाइल में सहेजी जाएगी। यह WhatsApp पर नहीं भेजी जाएगी और न ही ऑनलाइन अपलोड होगी।',
-    privacyNote: 'आपकी जानकारी स्टोर के Google फ़ॉर्म और उससे जुड़ी शीट में भेजी जाती है; शीट की साझाकरण सेटिंग के अनुसार ही उसे देखा जा सकता है। यह साइट पुष्टि नहीं कर सकती कि Google ने जवाब दर्ज किया या नहीं। जानकारी WhatsApp पर नहीं भेजी जाती।',
     offersSaved: 'आपकी जानकारी ऑफ़र स्प्रेडशीट में सहेज दी गई है।',
     saveFailed: 'जानकारी सहेजी नहीं जा सकी।',
     sendingOffers: 'भेजा जा रहा है…',
-    offersSentUnverified: 'सबमिशन शुरू हुआ। यह साइट पुष्टि नहीं कर सकती कि Google ने इसे स्वीकार या दर्ज किया या नहीं; दोबारा भेजने से पहले प्रतिक्रिया शीट जाँचें।',
     googleFormSubmitFailed: 'Google फ़ॉर्म सबमिशन शुरू नहीं हो सका।',
     offersNotConfigured: 'ऑनलाइन ऑफ़र फ़ॉर्म अभी सेट नहीं है। कृपया WhatsApp पर स्टोर से संपर्क करें।',
     productWhole: 'साबुत काजू W320', descWhole: 'रोज़ाना के लिए बेहतरीन—भरपूर और मलाईदार स्वाद के साथ।',
@@ -318,11 +314,9 @@ const copy = {
     consent: 'ऑफर्स आणि अपडेट्ससाठी ही माहिती श्री साई काजू प्रॉडक्ट्ससोबत शेअर करून त्यांच्या खासगी ऑफर्स शीटमध्ये साठवण्यास मी संमती देतो/देते.',
     submitOffers: 'ऑफर्ससाठी माहिती साठवा', savingOffers: 'साठवत आहे…',
     privacyNoteLocal: 'सबमिट केल्यावर माहिती या प्रकल्पातील local-data/offers.xlsx फाइलमध्ये साठवली जाईल. ती WhatsApp वर पाठवली जाणार नाही किंवा ऑनलाइन अपलोड केली जाणार नाही.',
-    privacyNote: 'तुमची माहिती स्टोअरच्या Google फॉर्म आणि त्याच्याशी जोडलेल्या शीटमध्ये पाठवली जाते; ती शीटच्या शेअरिंग सेटिंगनुसार पाहता येते. Google ने प्रतिसाद नोंदवला की नाही याची ही साइट पुष्टी करू शकत नाही. माहिती WhatsApp वर पाठवली जात नाही.',
     offersSaved: 'तुमची माहिती ऑफर्स स्प्रेडशीटमध्ये साठवली आहे.',
     saveFailed: 'तुमची माहिती साठवता आली नाही.',
     sendingOffers: 'पाठवत आहे…',
-    offersSentUnverified: 'सबमिशन सुरू झाले. Google ने ते स्वीकारले किंवा नोंदवले की नाही याची ही साइट पुष्टी करू शकत नाही; पुन्हा पाठवण्यापूर्वी प्रतिसाद शीट तपासा.',
     googleFormSubmitFailed: 'Google फॉर्म सबमिशन सुरू करता आले नाही.',
     offersNotConfigured: 'ऑनलाइन ऑफर्स फॉर्म अजून सेट केलेला नाही. कृपया WhatsApp वर स्टोअरशी संपर्क साधा.',
     productWhole: 'अखंड काजू W320', descWhole: 'रोजच्या वापरासाठी उत्तम—नैसर्गिकरीत्या समृद्ध आणि मलईदार चव.',
@@ -630,7 +624,6 @@ function App() {
                 } finally {
                   googleForm.remove();
                 }
-                setOffersMessage(t('offersSentUnverified'));
               }
             } catch (error) {
               const message = error instanceof Error ? error.message : 'Unknown save error.';
@@ -648,7 +641,7 @@ function App() {
             <label className="offers-consent"><input name="consent" type="checkbox" required /><span>{t('consent')}</span></label>
             <button className="order-button" type="submit" disabled={offersSubmitting || !offersConfigured}><PackageCheck size={17}/>{offersSubmitting ? t(localOffers ? 'savingOffers' : 'sendingOffers') : t('submitOffers')}</button>
             {offersMessage && <p className="offers-status" role="status">{offersMessage}</p>}
-            <p className="privacy-note">{t(localOffers ? 'privacyNoteLocal' : 'privacyNote')}</p>
+            {localOffers && <p className="privacy-note">{t('privacyNoteLocal')}</p>}
           </form>
           {!localOffers && <iframe className="google-form-target" name={GOOGLE_FORM_RESPONSE_TARGET} title="Google Forms response" tabIndex="-1" aria-hidden="true" />}
         </section>
